@@ -1,0 +1,94 @@
+Capstone data pull - 2026-11-23
+
+[1/4] ECB Data Portal
+   OK   ecb_cost_of_risk_by_country: 646 rows
+   OK   ecb_euribor_3m: 202 rows
+   OK   ecb_long_term_yields_by_country: 6,652 rows
+   OK   ecb_fx_rates_vs_eur: 6,895 rows
+
+[2/4] Eurostat
+   OK   eurostat_gdp_growth_qoq: 2,814 rows, 42 countries
+   OK   eurostat_gdp_growth_yoy: 2,814 rows, 42 countries
+   OK   eurostat_unemployment: 7,676 rows, 38 countries
+   OK   eurostat_hicp_inflation: 8,640 rows, 45 countries
+   OK   eurostat_short_rate_3m: 2,424 rows, 12 countries
+
+[3/4] FRED
+   FAIL DCOILBRENTEU from FRED (('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))); using original publisher instead
+   OK   DCOILBRENTEU via EIA (FRED fallback): 4,270 rows
+   OK   DGS10 via US Treasury (FRED fallback): 4,225 rows
+   OK   VIXCLS via Cboe (FRED fallback): 4,281 rows
+
+[4/4] EBA Transparency Exercise (2019-2025 releases)
+   OK   2019: tr_sov_201812.csv (113.7 MB)
+   OK   2019: tr_sov_201906.csv (119.5 MB)
+   OK   2019: CSV_guide_Transparency_2019.pdf (0.4 MB)
+   OK   2019: SDD.xlsx (0.0 MB)
+   OK   2019: TR_Metadata.xlsx (0.1 MB)
+   OK   2019: tr_cre.csv (91.0 MB)
+   OK   2019: tr_mrk.csv (3.9 MB)
+   OK   2019: tr_oth.csv (11.7 MB)
+        (links found on https://www.eba.europa.eu/risk-analysis-and-data/eu-wide-transparency-exercise/2019)
+   OK   2020: tr_oth.csv (8.4 MB)
+   OK   2020: tr_sov.csv (111.1 MB)
+   OK   2020: tr_sov_2.csv (114.6 MB)
+   OK   2020: CSV_guide_Transparency_2020_2.pdf (0.6 MB)
+   OK   2020: SDD_2.xlsx (0.0 MB)
+   OK   2020: TR_Metadata_2.xlsx (0.1 MB)
+   OK   2020: tr_cre_2.csv (64.8 MB)
+   OK   2020: tr_mrk_2.csv (1.9 MB)
+   OK   2020: tr_oth_2.csv (8.3 MB)
+   OK   2020: tr_mrk.csv (1.9 MB)
+   OK   2020: tr_cre.csv (57.4 MB)
+   OK   2020: CSV_guide_Transparency_2020.pdf (0.4 MB)
+   OK   2020: SDD.xlsx (0.0 MB)
+   OK   2020: TR_Metadata.xlsx (0.1 MB)
+        (links found on https://www.eba.europa.eu/risk-analysis-and-data/eu-wide-transparency-exercise/2020)
+   OK   2021: CSV_and_Tools_guide_Transparency_2021.pdf (1.7 MB)
+   OK   2021: SDD.xlsx (0.0 MB)
+   OK   2021: TR_Metadata.xlsx (0.1 MB)
+   OK   2021: tr_cre.csv (139.8 MB)
+   OK   2021: tr_mrk.csv (3.3 MB)
+   OK   2021: tr_oth.csv (14.8 MB)
+   OK   2021: tr_sov.csv (75.5 MB)
+        (links found on https://www.eba.europa.eu/risk-analysis-and-data/eu-wide-transparency-exercise/2021)
+   OK   2022: CSV_and_Tools_guide_Transparency_2022.pdf (0.8 MB)
+   OK   2022: SDD.xlsx (0.0 MB)
+   OK   2022: TR_Metadata.xlsx (0.1 MB)
+   OK   2022: tr_cre.csv (118.3 MB)
+   OK   2022: tr_mrk.csv (3.6 MB)
+   OK   2022: tr_oth.csv (16.1 MB)
+   OK   2022: tr_sov.csv (80.3 MB)
+        (links found on https://www.eba.europa.eu/risk-and-data-analysis/risk-analysis/eu-wide-transparency-exercise/2022-eu-wide-transparency-exercise)
+   OK   2023: CSV_and_Tools_guide_Transparency_2023.pdf (1.1 MB)
+   OK   2023: SDD.xlsx (0.0 MB)
+   OK   2023: TR_Metadata.xlsx (0.1 MB)
+   OK   2023: tr_cre.csv (122.9 MB)
+   OK   2023: tr_mrk.csv (4.2 MB)
+   OK   2023: tr_oth.csv (18.0 MB)
+   OK   2023: tr_sov.csv (89.4 MB)
+        (links found on https://www.eba.europa.eu/risk-and-data-analysis/risk-analysis/eu-wide-transparency-exercise/2023-eu-wide-transparency-exercise)
+   OK   2024: CSV_and_Tools_guide_Transparency_2024.pdf (0.8 MB)
+   OK   2024: SDD.xlsx (0.1 MB)
+   OK   2024: TR_Metadata.xlsx (2.8 MB)
+   OK   2024: tr_cre.csv (119.0 MB)
+   OK   2024: tr_mrk.csv (4.2 MB)
+   OK   2024: tr_oth.csv (18.0 MB)
+   OK   2024: tr_sov.csv (95.7 MB)
+        (links found on https://www.eba.europa.eu/risk-and-data-analysis/risk-analysis/eu-wide-transparency-exercise/2024-eu-wide-transparency-exercise)
+   retry 1 after error: 404 Client Error: Not Found for url: https://www.eba.europa.eu/risk-and-data-analysis/risk-analysis/eu-wide-transparency-exercise/2025-eu-wide-transparency-exercise
+   retry 2 after error: 404 Client Error: Not Found for url: https://www.eba.europa.eu/risk-and-data-analysis/risk-analysis/eu-wide-transparency-exercise/2025-eu-wide-transparency-exercise
+   OK   2025: 2025_EU-wide_Transparency_exercise_Mapped_templates.xlsx (0.6 MB)
+   OK   2025: SDD.xlsx (0.1 MB)
+   OK   2025: TR_Metadata.xlsx (2.8 MB)
+   OK   2025: tr_cre.csv (123.2 MB)
+   OK   2025: tr_mrk.csv (3.8 MB)
+   OK   2025: tr_oth.csv (15.1 MB)
+   OK   2025: tr_sov.csv (91.0 MB)
+        (links found on https://www.eba.europa.eu/node/18852)
+
+Capstone data pull - 2026-11-23
+Partial pull: ecb_hicp_inflation_by_country
+
+[1/4] ECB Data Portal
+   OK   ecb_hicp_inflation_by_country: 6,464 rows

@@ -1,0 +1,81 @@
+release,variable,item,label,label_matches
+TE2019,impairment_ytd,1920324,(Impairment or (-) reversal of impairment on financial assets not measured at fair value through profit or loss),True
+TE2019,impairment_ac_ytd,1920326,(Financial assets at amortised cost),True
+TE2019,gross_loans_ac,1921019,"Gross carrying amount: Financial assets at amortised cost, Loans and advances",True
+TE2019,stage2_loans_ac,1921019,"Gross carrying amount: Financial assets at amortised cost, Loans and advances",True
+TE2019,stage3_loans_ac,1921019,"Gross carrying amount: Financial assets at amortised cost, Loans and advances",True
+TE2019,accum_impairment_ac,1921029,"Accumulated impairment: Financial assets at amortised cost, Loans and advances",True
+TE2019,npl_gross,1920603,Gross carrying amount on Loans and advances (including at amortised cost  and fair value),True
+TE2019,cet1,1920102,COMMON EQUITY TIER 1 CAPITAL (net of deductions and after applying transitional adjustments),True
+TE2019,rwa,1920138,TOTAL RISK EXPOSURE AMOUNT,True
+TE2019,total_assets,1921010,Total Assets,True
+TE2020S,impairment_ytd,2020324,(Impairment or (-) reversal of impairment on financial assets not measured at fair value through profit or loss),True
+TE2020S,impairment_ac_ytd,2020326,(Financial assets at amortised cost),True
+TE2020S,gross_loans_ac,2021019,"Gross carrying amount: Financial assets at amortised cost, Loans and advances",True
+TE2020S,stage2_loans_ac,2021019,"Gross carrying amount: Financial assets at amortised cost, Loans and advances",True
+TE2020S,stage3_loans_ac,2021019,"Gross carrying amount: Financial assets at amortised cost, Loans and advances",True
+TE2020S,accum_impairment_ac,2021029,"Accumulated impairment: Financial assets at amortised cost, Loans and advances",True
+TE2020S,npl_gross,2020603,Gross carrying amount on Loans and advances (including at amortised cost  and fair value),True
+TE2020S,cet1,2020102,COMMON EQUITY TIER 1 CAPITAL (net of deductions and after applying transitional adjustments),True
+TE2020S,rwa,2020138,TOTAL RISK EXPOSURE AMOUNT,True
+TE2020S,total_assets,2021010,Total Assets,True
+TE2020A,impairment_ytd,2020324,(Impairment or (-) reversal of impairment on financial assets not measured at fair value through profit or loss),True
+TE2020A,impairment_ac_ytd,2020326,(Financial assets at amortised cost),True
+TE2020A,gross_loans_ac,2021019,"Gross carrying amount: Financial assets at amortised cost, Loans and advances",True
+TE2020A,stage2_loans_ac,2021019,"Gross carrying amount: Financial assets at amortised cost, Loans and advances",True
+TE2020A,stage3_loans_ac,2021019,"Gross carrying amount: Financial assets at amortised cost, Loans and advances",True
+TE2020A,accum_impairment_ac,2021029,"Accumulated impairment: Financial assets at amortised cost, Loans and advances",True
+TE2020A,npl_gross,2020603,Gross carrying amount on Loans and advances (including at amortised cost  and fair value),True
+TE2020A,cet1,2020102,COMMON EQUITY TIER 1 CAPITAL (net of deductions and after applying transitional adjustments),True
+TE2020A,rwa,2020138,TOTAL RISK EXPOSURE AMOUNT,True
+TE2020A,total_assets,2021010,Total Assets,True
+TE2021,impairment_ytd,2120324,(Impairment or (-) reversal of impairment on financial assets not measured at fair value through profit or loss),True
+TE2021,impairment_ac_ytd,2120326,(Financial assets at amortised cost),True
+TE2021,gross_loans_ac,2121019,"Gross carrying amount: Financial assets at amortised cost, Loans and advances",True
+TE2021,stage2_loans_ac,2121019,"Gross carrying amount: Financial assets at amortised cost, Loans and advances",True
+TE2021,stage3_loans_ac,2121019,"Gross carrying amount: Financial assets at amortised cost, Loans and advances",True
+TE2021,accum_impairment_ac,2121029,"Accumulated impairment: Financial assets at amortised cost, Loans and advances",True
+TE2021,npl_gross,2120603,Gross carrying amount on Loans and advances (including at amortised cost  and fair value),True
+TE2021,cet1,2120102,COMMON EQUITY TIER 1 CAPITAL (net of deductions and after applying transitional adjustments),True
+TE2021,rwa,2120138,TOTAL RISK EXPOSURE AMOUNT,True
+TE2021,total_assets,2121010,Total Assets,True
+TE2022,impairment_ytd,2220324,(Impairment or (-) reversal of impairment on financial assets not measured at fair value through profit or loss),True
+TE2022,impairment_ac_ytd,2220326,(Financial assets at amortised cost),True
+TE2022,gross_loans_ac,2221019,"Gross carrying amount: Financial assets at amortised cost, Loans and advances",True
+TE2022,stage2_loans_ac,2221019,"Gross carrying amount: Financial assets at amortised cost, Loans and advances",True
+TE2022,stage3_loans_ac,2221019,"Gross carrying amount: Financial assets at amortised cost, Loans and advances",True
+TE2022,accum_impairment_ac,2221029,"Accumulated impairment: Financial assets at amortised cost, Loans and advances",True
+TE2022,npl_gross,2220603,Gross carrying amount on Loans and advances (including at amortised cost  and fair value),True
+TE2022,cet1,2220102,COMMON EQUITY TIER 1 CAPITAL (net of deductions and after applying transitional adjustments),True
+TE2022,rwa,2220138,TOTAL RISK EXPOSURE AMOUNT,True
+TE2022,total_assets,2221010,Total Assets,True
+TE2023,impairment_ytd,2320324,(Impairment or (-) reversal of impairment on financial assets not measured at fair value through profit or loss),True
+TE2023,impairment_ac_ytd,2320326,(Financial assets at amortised cost),True
+TE2023,gross_loans_ac,2321019,"Gross carrying amount: Financial assets at amortised cost, Loans and advances",True
+TE2023,stage2_loans_ac,2321019,"Gross carrying amount: Financial assets at amortised cost, Loans and advances",True
+TE2023,stage3_loans_ac,2321019,"Gross carrying amount: Financial assets at amortised cost, Loans and advances",True
+TE2023,accum_impairment_ac,2321029,"Accumulated impairment: Financial assets at amortised cost, Loans and advances",True
+TE2023,npl_gross,2320603,Gross carrying amount on Loans and advances (including at amortised cost  and fair value),True
+TE2023,cet1,2320102,COMMON EQUITY TIER 1 CAPITAL (net of deductions and after applying transitional adjustments),True
+TE2023,rwa,2320138,TOTAL RISK EXPOSURE AMOUNT,True
+TE2023,total_assets,2321010,Total Assets,True
+TE2024,impairment_ytd,2420324,(Impairment or (-) reversal of impairment on financial assets not measured at fair value through profit or loss),True
+TE2024,impairment_ac_ytd,2420326,(Financial assets at amortised cost),True
+TE2024,gross_loans_ac,2421019,"Gross carrying amount: Financial assets at amortised cost, Loans and advances",True
+TE2024,stage2_loans_ac,2421019,"Gross carrying amount: Financial assets at amortised cost, Loans and advances",True
+TE2024,stage3_loans_ac,2421019,"Gross carrying amount: Financial assets at amortised cost, Loans and advances",True
+TE2024,accum_impairment_ac,2421029,"Accumulated impairment: Financial assets at amortised cost, Loans and advances",True
+TE2024,npl_gross,2420603,Gross carrying amount on Loans and advances (including at amortised cost  and fair value),True
+TE2024,cet1,2420102,COMMON EQUITY TIER 1 CAPITAL (net of deductions and after applying transitional adjustments),True
+TE2024,rwa,2420138,TOTAL RISK EXPOSURE AMOUNT,True
+TE2024,total_assets,2421010,Total Assets,True
+TE2025,impairment_ytd,2520324,(Impairment or (-) reversal of impairment on financial assets not measured at fair value through profit or loss),True
+TE2025,impairment_ac_ytd,2520326,(Financial assets at amortised cost),True
+TE2025,gross_loans_ac,2521019,"Gross carrying amount: Financial assets at amortised cost, Loans and advances",True
+TE2025,stage2_loans_ac,2521019,"Gross carrying amount: Financial assets at amortised cost, Loans and advances",True
+TE2025,stage3_loans_ac,2521019,"Gross carrying amount: Financial assets at amortised cost, Loans and advances",True
+TE2025,accum_impairment_ac,2521029,"Accumulated impairment: Financial assets at amortised cost, Loans and advances",True
+TE2025,npl_gross,2520603,Gross carrying amount on Loans and advances (including at amortised cost  and fair value),True
+TE2025,cet1,2520102,COMMON EQUITY TIER 1 CAPITAL (net of deductions and after applying transitional adjustments),True
+TE2025,rwa,2520138,TOTAL RISK EXPOSURE AMOUNT,True
+TE2025,total_assets,2521010,Total Assets,True

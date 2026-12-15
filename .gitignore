@@ -1,0 +1,22 @@
+# Python caches and environments
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Raw EBA downloads (about 1.8 GB): recreate with python pull_data.py
+data/raw/eba/
+
+# Documents that carry personal details (submission is anonymised by registration number)
+docs/
+
+# Archives made for sharing (not part of the project)
+*.zip
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

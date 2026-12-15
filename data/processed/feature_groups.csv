@@ -1,0 +1,31 @@
+feature,group,note
+gdp_yoy_L1,growth,
+gdp_yoy_L2,growth,
+gdp_yoy_L4,growth,
+gdp_qoq_L1,growth,
+unemp_L1,labour_market,
+d_unemp_yoy_L1,labour_market,
+d_unemp_yoy_L2,labour_market,
+d_unemp_yoy_L4,labour_market,
+hicp_yoy_L1,inflation,
+hicp_yoy_L4,inflation,
+short_rate_L1,interest_rates,short_rate_L1 and long_rate_L1 are 0.84 correlated; slope_L1 = long_rate_L1 - short_rate_L1 exactly. Interpret SHAP for this family as a group.
+d_short_rate_yoy_L1,interest_rates,short_rate_L1 and long_rate_L1 are 0.84 correlated; slope_L1 = long_rate_L1 - short_rate_L1 exactly. Interpret SHAP for this family as a group.
+long_rate_L1,interest_rates,short_rate_L1 and long_rate_L1 are 0.84 correlated; slope_L1 = long_rate_L1 - short_rate_L1 exactly. Interpret SHAP for this family as a group.
+slope_L1,interest_rates,short_rate_L1 and long_rate_L1 are 0.84 correlated; slope_L1 = long_rate_L1 - short_rate_L1 exactly. Interpret SHAP for this family as a group.
+slope_L4,interest_rates,short_rate_L1 and long_rate_L1 are 0.84 correlated; slope_L1 = long_rate_L1 - short_rate_L1 exactly. Interpret SHAP for this family as a group.
+fx_depr_yoy_L1,exchange_rate,
+fx_depr_yoy_L4,exchange_rate,
+brent_eur_L1,global_oil,
+brent_eur_L2,global_oil,
+vix_L1,global_risk,
+vix_L2,global_risk,
+clr_t,bank_persistence,
+clr_tm1,bank_persistence,
+npl_ratio,bank_asset_quality,
+stage2_share,bank_asset_quality,
+coverage_ratio,bank_asset_quality,
+log_total_assets,bank_size,
+cet1_ratio,bank_capital,
+rwa_density,bank_capital,
+loan_growth_qoq,bank_growth,

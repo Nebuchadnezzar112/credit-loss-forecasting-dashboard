@@ -1,0 +1,103 @@
+variable,description,unit,source,default_feature,feature_group
+lei,Legal Entity Identifier (bank key across releases),-,EBA TR_Metadata / CSV,0,
+bank_name,Bank name (latest release in which the bank appears),-,EBA TR_Metadata bank list,0,
+country,"Country of the reporting bank (NSA column, head office)",ISO-2,EBA CSV 'NSA',0,
+period,Reference quarter,YYYYQn,EBA 'Period',0,
+ref_date,Reference date (quarter end),date,EBA 'Period',0,
+release,Transparency Exercise release the row is taken from (latest available),-,derived,0,
+n_releases,Number of releases reporting this bank-date,count,derived,0,
+restated,1 if the bank-date appears in two releases and any variable differs by >1%,0/1,derived,0,
+restated_vars,Variables that differ by >1% between releases,-,derived,0,
+fin_year_end,Financial year end from the bank list,-,EBA TR_Metadata,0,
+n_quarters,Number of quarters in the YTD P&L figure (fiscal calendar),count,EBA CSV 'n_quarters',0,
+impairment_ytd,"Impairment or (-) reversal of impairment on financial assets not measured at FVTPL, year to date; positive = cost",EUR m,"item XX20324 (tr_oth, P&L)",0,
+impairment_q,Quarterly impairment flow (YTD differenced on fiscal calendar); positive = cost. CLR numerator,EUR m,derived from XX20324,0,
+impairment_ac_ytd,"Of which: financial assets at amortised cost, year to date (sensitivity)",EUR m,"item XX20326 (tr_oth, P&L)",0,
+impairment_ac_q,Quarterly flow of impairment_ac_ytd (sensitivity numerator),EUR m,derived from XX20326,0,
+ytd_status,How impairment_q was derived: q1_of_fiscal_year / differenced / previous_ytd_unavailable / missing_ytd / missing_n_quarters,-,derived,0,
+gross_loans_ac,"Gross carrying amount of loans and advances at amortised cost, Stage 1+2+3",EUR m,"item XX21019 (tr_oth, Assets), ASSETS_Stages 1-3 summed",0,
+gross_loans_ac_prev,gross_loans_ac at the end of the previous quarter. CLR denominator,EUR m,derived,0,
+loan_growth_qoq,gross_loans_ac / gross_loans_ac_prev - 1,ratio,derived,1,bank_growth
+stage2_loans_ac,"Gross carrying amount, loans and advances at amortised cost, Stage 2",EUR m,"item XX21019, ASSETS_Stages = 2",0,
+stage3_loans_ac,"Gross carrying amount, loans and advances at amortised cost, Stage 3",EUR m,"item XX21019, ASSETS_Stages = 3",0,
+npl_gross,"Non-performing loans and advances, gross carrying amount (amortised cost and fair value)",EUR m,"item XX20603 (tr_cre, NPE), Perf_Status = 2, other dimensions = 0",0,
+accum_impairment_ac,"Accumulated impairment on loans and advances at amortised cost, Stage 1+2+3, sign flipped (positive = allowance)",EUR m,"item XX21029 (tr_oth, Assets)",0,
+cet1,Common Equity Tier 1 capital (transitional),EUR m,"item XX20102 (tr_oth, Capital)",0,
+rwa,Total risk exposure amount,EUR m,"item XX20138 (tr_oth, Capital)",0,
+total_assets,Total assets,EUR m,"item XX21010 (tr_oth, Assets)",0,
+structural_break,1 if |loan_growth_qoq| > 20% (possible merger / perimeter change),0/1,derived,0,
+clr_flag,"ok, or reason CLR is missing: no_prev_quarter / no_impairment_flow / missing_prev_loans / nonpositive_prev_loans / no_current_loans_merger_check_impossible / loan_jump_gt20pct",-,derived,0,
+clr,"Credit Loss Rate = impairment_q / gross_loans_ac_prev (quarterly, decimal). Negative = net reversal",ratio,derived,0,
+clr_bps_ann,"clr x 4 x 10,000",bps p.a.,derived,0,
+clr_ac,Sensitivity CLR with amortised-cost-only numerator (impairment_ac_q / gross_loans_ac_prev),ratio,derived,0,
+clr_ac_bps_ann,"clr_ac x 4 x 10,000",bps p.a.,derived,0,
+qidx,Quarter index (year*4 + quarter-1) of the forecast origin t,int,derived,0,
+target_period,Target quarter t+1,YYYYQn,derived,0,
+clr_next,TARGET: CLR of the same bank in quarter t+1 (see clr),ratio,bank_panel,0,
+clr_next_bps_ann,"clr_next x 4 x 10,000",bps p.a.,bank_panel,0,
+clr_next_flag,"clr_flag of quarter t+1, or next_quarter_not_in_panel",-,bank_panel,0,
+has_target,1 if clr_next is available (modelling sample),0/1,derived,0,
+split,train (targets 2018Q4-2021Q4) / test (2022Q1-2024Q4) / holdout (2025Q1-2025Q2) / none (no target),-,derived,0,
+clr_t,CLR of the bank at origin t (= clr),ratio,derived from bank_panel at origin t,1,bank_persistence
+clr_tm1,CLR of the bank at t-1 (exact previous quarter),ratio,derived from bank_panel at origin t,1,bank_persistence
+npl_ratio,NPL ratio: npl_gross / gross_loans_ac (numerator also covers loans at fair value),ratio,derived from bank_panel at origin t,1,bank_asset_quality
+stage2_share,Stage 2 share: stage2_loans_ac / gross_loans_ac,ratio,derived from bank_panel at origin t,1,bank_asset_quality
+coverage_ratio,Coverage ratio: accum_impairment_ac / npl_gross,ratio,derived from bank_panel at origin t,1,bank_asset_quality
+log_total_assets,Natural log of total assets (EUR m),log EUR m,derived from bank_panel at origin t,1,bank_size
+cet1_ratio,CET1 ratio: cet1 / rwa (transitional),ratio,derived from bank_panel at origin t,1,bank_capital
+rwa_density,RWA density: rwa / total_assets,ratio,derived from bank_panel at origin t,1,bank_capital
+loan_growth_qoq,"Gross loans at amortised cost, % change q/q as a ratio (see structural_break for >20% moves)",ratio,derived from bank_panel at origin t,1,bank_growth
+gdp_qoq_L1,"Real GDP growth, % change on previous quarter, SCA (Eurostat namq_10_gdp). Lag 1 relative to target quarter t+1 = value of quarter t",%,macro_country_quarter.csv,1,growth
+gdp_yoy_L1,"Real GDP growth, % change on same quarter of previous year, SCA (Eurostat namq_10_gdp). Lag 1 relative to target quarter t+1 = value of quarter t",%,macro_country_quarter.csv,1,growth
+unemp_L1,"Unemployment rate, % of labour force, SA, quarterly average (Eurostat une_rt_m). Lag 1 relative to target quarter t+1 = value of quarter t",%,macro_country_quarter.csv,1,labour_market
+d_unemp_qoq_L1,Change in unemployment rate vs previous quarter. Lag 1 relative to target quarter t+1 = value of quarter t,pp,macro_country_quarter.csv,0,
+d_unemp_yoy_L1,Change in unemployment rate vs same quarter of previous year. Lag 1 relative to target quarter t+1 = value of quarter t,pp,macro_country_quarter.csv,1,labour_market
+hicp_yoy_L1,"HICP all items, annual rate, quarterly average (Eurostat prc_hicp_manr; ECB HICP fills gaps). Lag 1 relative to target quarter t+1 = value of quarter t",%,macro_country_quarter.csv,1,inflation
+short_rate_L1,"3-month rate, quarterly average: Euribor for euro-area members, national 3-month money market rate otherwise (ECB FM / Eurostat irt_st_m). Lag 1 relative to target quarter t+1 = value of quarter t",%,macro_country_quarter.csv,1,interest_rates
+d_short_rate_yoy_L1,Change in short_rate vs same quarter of previous year. Lag 1 relative to target quarter t+1 = value of quarter t,pp,macro_country_quarter.csv,1,interest_rates
+long_rate_L1,"10-year government bond yield, convergence criterion, quarterly average (ECB IRS). Lag 1 relative to target quarter t+1 = value of quarter t",%,macro_country_quarter.csv,1,interest_rates
+d_long_rate_yoy_L1,Change in long_rate vs same quarter of previous year. Lag 1 relative to target quarter t+1 = value of quarter t,pp,macro_country_quarter.csv,0,
+slope_L1,Yield-curve slope: long_rate - short_rate. Lag 1 relative to target quarter t+1 = value of quarter t,pp,macro_country_quarter.csv,1,interest_rates
+real_short_rate_L1,Real short rate: short_rate - hicp_yoy (not in the default list: r = 0.82 with hicp_yoy). Lag 1 relative to target quarter t+1 = value of quarter t,pp,macro_country_quarter.csv,0,
+fx_depr_yoy_L1,"Local currency depreciation vs EUR, % change of the quarterly average EUR rate (units of local currency per EUR) on a year earlier; positive = depreciation; 0 for euro-area members (ECB EXR). Lag 1 relative to target quarter t+1 = value of quarter t",%,macro_country_quarter.csv,1,exchange_rate
+is_euro_L1,1 if the country is a euro-area member in that quarter. Lag 1 relative to target quarter t+1 = value of quarter t,0/1,macro_country_quarter.csv,0,
+gdp_qoq_L2,"Real GDP growth, % change on previous quarter, SCA (Eurostat namq_10_gdp). Lag 2 relative to target quarter t+1 = value of quarter t-1",%,macro_country_quarter.csv,0,
+gdp_yoy_L2,"Real GDP growth, % change on same quarter of previous year, SCA (Eurostat namq_10_gdp). Lag 2 relative to target quarter t+1 = value of quarter t-1",%,macro_country_quarter.csv,1,growth
+unemp_L2,"Unemployment rate, % of labour force, SA, quarterly average (Eurostat une_rt_m). Lag 2 relative to target quarter t+1 = value of quarter t-1",%,macro_country_quarter.csv,0,
+d_unemp_qoq_L2,Change in unemployment rate vs previous quarter. Lag 2 relative to target quarter t+1 = value of quarter t-1,pp,macro_country_quarter.csv,0,
+d_unemp_yoy_L2,Change in unemployment rate vs same quarter of previous year. Lag 2 relative to target quarter t+1 = value of quarter t-1,pp,macro_country_quarter.csv,1,labour_market
+hicp_yoy_L2,"HICP all items, annual rate, quarterly average (Eurostat prc_hicp_manr; ECB HICP fills gaps). Lag 2 relative to target quarter t+1 = value of quarter t-1",%,macro_country_quarter.csv,0,
+short_rate_L2,"3-month rate, quarterly average: Euribor for euro-area members, national 3-month money market rate otherwise (ECB FM / Eurostat irt_st_m). Lag 2 relative to target quarter t+1 = value of quarter t-1",%,macro_country_quarter.csv,0,
+d_short_rate_yoy_L2,Change in short_rate vs same quarter of previous year. Lag 2 relative to target quarter t+1 = value of quarter t-1,pp,macro_country_quarter.csv,0,
+long_rate_L2,"10-year government bond yield, convergence criterion, quarterly average (ECB IRS). Lag 2 relative to target quarter t+1 = value of quarter t-1",%,macro_country_quarter.csv,0,
+d_long_rate_yoy_L2,Change in long_rate vs same quarter of previous year. Lag 2 relative to target quarter t+1 = value of quarter t-1,pp,macro_country_quarter.csv,0,
+slope_L2,Yield-curve slope: long_rate - short_rate. Lag 2 relative to target quarter t+1 = value of quarter t-1,pp,macro_country_quarter.csv,0,
+real_short_rate_L2,Real short rate: short_rate - hicp_yoy (not in the default list: r = 0.82 with hicp_yoy). Lag 2 relative to target quarter t+1 = value of quarter t-1,pp,macro_country_quarter.csv,0,
+fx_depr_yoy_L2,"Local currency depreciation vs EUR, % change of the quarterly average EUR rate (units of local currency per EUR) on a year earlier; positive = depreciation; 0 for euro-area members (ECB EXR). Lag 2 relative to target quarter t+1 = value of quarter t-1",%,macro_country_quarter.csv,0,
+is_euro_L2,1 if the country is a euro-area member in that quarter. Lag 2 relative to target quarter t+1 = value of quarter t-1,0/1,macro_country_quarter.csv,0,
+gdp_qoq_L4,"Real GDP growth, % change on previous quarter, SCA (Eurostat namq_10_gdp). Lag 4 relative to target quarter t+1 = value of quarter t-3",%,macro_country_quarter.csv,0,
+gdp_yoy_L4,"Real GDP growth, % change on same quarter of previous year, SCA (Eurostat namq_10_gdp). Lag 4 relative to target quarter t+1 = value of quarter t-3",%,macro_country_quarter.csv,1,growth
+unemp_L4,"Unemployment rate, % of labour force, SA, quarterly average (Eurostat une_rt_m). Lag 4 relative to target quarter t+1 = value of quarter t-3",%,macro_country_quarter.csv,0,
+d_unemp_qoq_L4,Change in unemployment rate vs previous quarter. Lag 4 relative to target quarter t+1 = value of quarter t-3,pp,macro_country_quarter.csv,0,
+d_unemp_yoy_L4,Change in unemployment rate vs same quarter of previous year. Lag 4 relative to target quarter t+1 = value of quarter t-3,pp,macro_country_quarter.csv,1,labour_market
+hicp_yoy_L4,"HICP all items, annual rate, quarterly average (Eurostat prc_hicp_manr; ECB HICP fills gaps). Lag 4 relative to target quarter t+1 = value of quarter t-3",%,macro_country_quarter.csv,1,inflation
+short_rate_L4,"3-month rate, quarterly average: Euribor for euro-area members, national 3-month money market rate otherwise (ECB FM / Eurostat irt_st_m). Lag 4 relative to target quarter t+1 = value of quarter t-3",%,macro_country_quarter.csv,0,
+d_short_rate_yoy_L4,Change in short_rate vs same quarter of previous year. Lag 4 relative to target quarter t+1 = value of quarter t-3,pp,macro_country_quarter.csv,0,
+long_rate_L4,"10-year government bond yield, convergence criterion, quarterly average (ECB IRS). Lag 4 relative to target quarter t+1 = value of quarter t-3",%,macro_country_quarter.csv,0,
+d_long_rate_yoy_L4,Change in long_rate vs same quarter of previous year. Lag 4 relative to target quarter t+1 = value of quarter t-3,pp,macro_country_quarter.csv,0,
+slope_L4,Yield-curve slope: long_rate - short_rate. Lag 4 relative to target quarter t+1 = value of quarter t-3,pp,macro_country_quarter.csv,1,interest_rates
+real_short_rate_L4,Real short rate: short_rate - hicp_yoy (not in the default list: r = 0.82 with hicp_yoy). Lag 4 relative to target quarter t+1 = value of quarter t-3,pp,macro_country_quarter.csv,0,
+fx_depr_yoy_L4,"Local currency depreciation vs EUR, % change of the quarterly average EUR rate (units of local currency per EUR) on a year earlier; positive = depreciation; 0 for euro-area members (ECB EXR). Lag 4 relative to target quarter t+1 = value of quarter t-3",%,macro_country_quarter.csv,1,exchange_rate
+is_euro_L4,1 if the country is a euro-area member in that quarter. Lag 4 relative to target quarter t+1 = value of quarter t-3,0/1,macro_country_quarter.csv,0,
+brent_eur_L1,"Global: Brent crude oil in EUR per barrel = monthly average Brent USD / monthly ECB USD per EUR rate, quarterly average (EIA, ECB EXR). Lag 1 relative to target quarter t+1 = value of quarter t",EUR/bbl,macro_country_quarter.csv,1,global_oil
+brent_usd_L1,"Global: Brent crude oil price, quarterly average (EIA). Lag 1 relative to target quarter t+1 = value of quarter t",USD/bbl,macro_country_quarter.csv,0,
+brent_yoy_L1,Global: % change of brent_usd on a year earlier. Lag 1 relative to target quarter t+1 = value of quarter t,%,macro_country_quarter.csv,0,
+vix_L1,"Global: CBOE VIX, quarterly average (Cboe). Lag 1 relative to target quarter t+1 = value of quarter t",index,macro_country_quarter.csv,1,global_risk
+us10y_L1,"Global: US 10-year Treasury yield, quarterly average (US Treasury). Kept, not in the default list. Lag 1 relative to target quarter t+1 = value of quarter t",%,macro_country_quarter.csv,0,
+d_us10y_yoy_L1,Global: change in us10y vs same quarter of previous year. Lag 1 relative to target quarter t+1 = value of quarter t,pp,macro_country_quarter.csv,0,
+brent_eur_L2,"Global: Brent crude oil in EUR per barrel = monthly average Brent USD / monthly ECB USD per EUR rate, quarterly average (EIA, ECB EXR). Lag 2 relative to target quarter t+1 = value of quarter t-1",EUR/bbl,macro_country_quarter.csv,1,global_oil
+brent_usd_L2,"Global: Brent crude oil price, quarterly average (EIA). Lag 2 relative to target quarter t+1 = value of quarter t-1",USD/bbl,macro_country_quarter.csv,0,
+brent_yoy_L2,Global: % change of brent_usd on a year earlier. Lag 2 relative to target quarter t+1 = value of quarter t-1,%,macro_country_quarter.csv,0,
+vix_L2,"Global: CBOE VIX, quarterly average (Cboe). Lag 2 relative to target quarter t+1 = value of quarter t-1",index,macro_country_quarter.csv,1,global_risk
+us10y_L2,"Global: US 10-year Treasury yield, quarterly average (US Treasury). Kept, not in the default list. Lag 2 relative to target quarter t+1 = value of quarter t-1",%,macro_country_quarter.csv,0,
+d_us10y_yoy_L2,Global: change in us10y vs same quarter of previous year. Lag 2 relative to target quarter t+1 = value of quarter t-1,pp,macro_country_quarter.csv,0,

@@ -1,0 +1,8 @@
+[server]
+# serve on this computer only; change to 0.0.0.0 deliberately if others on the network should see the app
+address = "localhost"
+port = 8501
+headless = true
+
+[browser]
+gatherUsageStats = false

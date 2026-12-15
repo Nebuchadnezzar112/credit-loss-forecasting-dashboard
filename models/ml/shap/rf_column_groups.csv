@@ -1,0 +1,73 @@
+column,family,level
+gdp_yoy_L1,growth,country macro
+gdp_yoy_L2,growth,country macro
+gdp_yoy_L4,growth,country macro
+gdp_qoq_L1,growth,country macro
+unemp_L1,labour_market,country macro
+d_unemp_yoy_L1,labour_market,country macro
+d_unemp_yoy_L2,labour_market,country macro
+d_unemp_yoy_L4,labour_market,country macro
+hicp_yoy_L1,inflation,country macro
+hicp_yoy_L4,inflation,country macro
+short_rate_L1,interest_rates,country macro
+d_short_rate_yoy_L1,interest_rates,country macro
+long_rate_L1,interest_rates,country macro
+slope_L1,interest_rates,country macro
+slope_L4,interest_rates,country macro
+fx_depr_yoy_L1,exchange_rate,country macro
+fx_depr_yoy_L4,exchange_rate,country macro
+brent_eur_L1,global_oil,global
+brent_eur_L2,global_oil,global
+vix_L1,global_risk,global
+vix_L2,global_risk,global
+clr_t,bank_persistence,bank-specific
+clr_tm1,bank_persistence,bank-specific
+npl_ratio,bank_asset_quality,bank-specific
+stage2_share,bank_asset_quality,bank-specific
+coverage_ratio,bank_asset_quality,bank-specific
+log_total_assets,bank_size,bank-specific
+cet1_ratio,bank_capital,bank-specific
+rwa_density,bank_capital,bank-specific
+loan_growth_qoq,bank_growth,bank-specific
+gdp_yoy_L1_missing,growth,country macro
+gdp_yoy_L2_missing,growth,country macro
+gdp_yoy_L4_missing,growth,country macro
+gdp_qoq_L1_missing,growth,country macro
+short_rate_L1_missing,interest_rates,country macro
+d_short_rate_yoy_L1_missing,interest_rates,country macro
+long_rate_L1_missing,interest_rates,country macro
+slope_L1_missing,interest_rates,country macro
+slope_L4_missing,interest_rates,country macro
+fx_depr_yoy_L1_missing,exchange_rate,country macro
+fx_depr_yoy_L4_missing,exchange_rate,country macro
+clr_t_missing,bank_persistence,bank-specific
+clr_tm1_missing,bank_persistence,bank-specific
+coverage_ratio_missing,bank_asset_quality,bank-specific
+loan_growth_qoq_missing,bank_growth,bank-specific
+country_AT,country,country identifier
+country_BE,country,country identifier
+country_BG,country,country identifier
+country_CY,country,country identifier
+country_DE,country,country identifier
+country_DK,country,country identifier
+country_EE,country,country identifier
+country_ES,country,country identifier
+country_FI,country,country identifier
+country_FR,country,country identifier
+country_GB,country,country identifier
+country_GR,country,country identifier
+country_HU,country,country identifier
+country_IE,country,country identifier
+country_IS,country,country identifier
+country_IT,country,country identifier
+country_LT,country,country identifier
+country_LU,country,country identifier
+country_LV,country,country identifier
+country_MT,country,country identifier
+country_NL,country,country identifier
+country_NO,country,country identifier
+country_PL,country,country identifier
+country_PT,country,country identifier
+country_RO,country,country identifier
+country_SE,country,country identifier
+country_SI,country,country identifier

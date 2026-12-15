@@ -1,0 +1,23 @@
+{
+  "rf_base_value": 43.64424364290991,
+  "xgb_base_value": 43.723480224609375,
+  "units": "annualised bps",
+  "rf_model": "models/ml/rf.joblib",
+  "xgb_model": "models/ml/xgb.joblib",
+  "rf_explainer": "models/ml/shap/rf_tree_explainer.joblib (shap.TreeExplainer, tree_path_dependent)",
+  "xgb_explainer": "xgb booster predict(..., pred_contribs=True) on MLModel._matrix(rows)",
+  "how_to_explain_new_rows": "X = model._matrix(rows); TreeExplainer(model.est).shap_values(X.values)",
+  "files": [
+    "metadata.json",
+    "rf_column_groups.csv",
+    "rf_design_matrix.parquet",
+    "rf_shap_groups.parquet",
+    "rf_shap_values.parquet",
+    "rf_tree_explainer.joblib",
+    "xgb_column_groups.csv",
+    "xgb_design_matrix.parquet",
+    "xgb_shap_groups.parquet",
+    "xgb_shap_values.parquet"
+  ],
+  "note": "SHAP values are predictive associations, not causal effects."
+}
