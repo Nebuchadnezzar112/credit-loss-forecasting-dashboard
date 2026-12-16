@@ -80,6 +80,28 @@ def test_recursion_runs_full_12_quarters(eng, base):
         assert feats[k]["clr_tm1"] == pytest.approx(feats[k - 1]["clr_t"])
 
 
+def test_first_scenario_quarter_uses_the_trained_inputs_for_every_bank(eng):
+    """The baseline's first forecast is made at the start quarter, so its inputs must equal the bank's stored
+    model_dataset row (as used in training and in the Credit Loss Forecast tab), loan growth included."""
+    latest = eng.data["qn"].max()
+    for _, r in eng.data[eng.data["qn"] == latest].iterrows():
+        base = eng.baseline_path(r["country"], S.qstr(int(latest)), 1)
+        fc, feats = eng.forecast(r["lei"], base, horizon=1, return_features=True)
+        for f in eng.feats:
+            a, b = r[f], feats[0][f]
+            assert (pd.isna(a) and pd.isna(b)) or a == pytest.approx(b, abs=1e-12), (r["bank_name"], f, a, b)
+        stored = pd.DataFrame([r])
+        for m in ("rf", "enet", "enet_linear"):
+            assert fc.loc[0, m] == pytest.approx(float(eng.models[m].predict(stored).iloc[0]), abs=1e-9), (r["bank_name"], m)
+
+
+def test_loan_growth_observed_at_step_one_then_zero(eng, base):
+    fc, feats = eng.forecast(LEI, base, horizon=4, return_features=True)
+    observed = eng.bank_info(LEI)["row"]["loan_growth_qoq"]
+    assert feats[0]["loan_growth_qoq"] == pytest.approx(observed)
+    assert all(f["loan_growth_qoq"] == 0.0 for f in feats[1:])
+
+
 def test_short_path_is_extended_and_bad_start_rejected(eng, base):
     short = base[base["quarter"].map(S.qnum) <= S.qnum(base["quarter"].iloc[0]) + 3]
     assert len(eng.forecast(LEI, short, horizon=12)) == 12

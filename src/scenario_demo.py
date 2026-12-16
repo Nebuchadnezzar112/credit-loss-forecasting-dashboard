@@ -132,7 +132,8 @@ def write_report(results, eng):
          "slope are recomputed on the combined observed + path series. A path value for quarter q therefore first "
          "affects the forecast for q+1; a test checks that no feature is ever dated at or after its target quarter.",
          "3. **Static balance sheet**: NPL ratio, Stage 2 share, coverage, size, CET1 ratio and RWA density held at "
-         "the start quarter, loan growth 0. **Recursive**: each model's predicted CLR becomes its lagged CLR in the "
+         "the start quarter; loan growth observed for the first forecast quarter (as in training), 0 afterwards. "
+         "**Recursive**: each model's predicted CLR becomes its lagged CLR in the "
          "next step.",
          "4. **Models**: Random Forest (main); Elastic Net as trained; Elastic Net *linear* (same coefficients, inputs "
          "not clipped to the training 1st-99th percentiles, i.e. linear extrapolation, the Section 3.15 comparison); "

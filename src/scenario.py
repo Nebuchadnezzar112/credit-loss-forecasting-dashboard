@@ -15,7 +15,8 @@ How a scenario forecast works
   T-1 with the same lag structure as training: country macro at lags 1, 2, 4 (quarters T-1, T-2, T-4), global at
   lags 1, 2. So a path value for quarter q first affects the forecast for q+1. No feature dated T or later is used.
 * Static balance sheet: NPL ratio, Stage 2 share, coverage, log total assets, CET1 ratio and RWA density are held
-  at their values at s; loan growth is set to 0 (constant loans). Each predicted CLR is fed back as the lagged
+  at their values at s; loan growth is the observed value at s for the first forecast (made at s, as in
+  training) and 0 afterwards (constant loans). Each predicted CLR is fed back as the lagged
   CLR (clr_t, clr_tm1) of the next step, separately for each model.
 * A path shorter than the horizon is extended with the baseline path (macro held at the values of quarter s).
   shock_path() holds a shock for the whole horizon by default; duration=N reverts to the baseline after N quarters.
@@ -233,8 +234,12 @@ class ScenarioEngine:
             T = s + k
             mf, src = self.macro_features(ser, T)
             row = {"target_quarter": qstr(T), "step": k, "origin": qstr(T - 1)}
+            # Step 1 is made at the start quarter s, whose loan growth (s-1 -> s) is observed data: use it as in
+            # training (missing stays missing, so the model's own imputation applies). From step 2 the origin is a
+            # future quarter and the static balance sheet holds loans constant, so growth is 0.
+            loan_growth = r0["loan_growth_qoq"] if k == 1 else 0.0
             for m in ("rf", "enet", "enet_linear"):
-                x = {**mf, **static, "loan_growth_qoq": 0.0, "clr_tm1": state[m][-2], "clr_t": state[m][-1],
+                x = {**mf, **static, "loan_growth_qoq": loan_growth, "clr_tm1": state[m][-2], "clr_t": state[m][-1],
                      "country": c}
                 pred = float(self.models[m].predict(pd.DataFrame([x])).iloc[0])
                 row[m] = pred
@@ -414,7 +419,8 @@ def run_bank_scenario(lei, baseline_path, scenario_path, start=None, horizon=MAX
     mh = pd.concat([eng.mahalanobis(c, baseline_path, s, horizon).assign(path="baseline"),
                     eng.mahalanobis(c, scenario_path, s, horizon).assign(path="scenario")], ignore_index=True)
     notes = ["Conditional forecasts given the macro path, not predictions of what will happen.",
-             "Static balance sheet: bank variables held at the start quarter; loan growth 0.",
+             "Static balance sheet: bank variables held at the start quarter; loan growth observed for the first "
+             "quarter, 0 afterwards.",
              "Random Forest and Elastic Net clip inputs to the training 1st-99th percentiles; tree models do not "
              "extrapolate beyond the training range (see amber/red flags). 'Elastic Net, linear' shows linear "
              "extrapolation for comparison.",

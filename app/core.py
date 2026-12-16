@@ -282,12 +282,17 @@ def scenario_chart(paths, highlight, models):
     d["path"] = d["path"].map({"baseline_bps": "Baseline", "scenario_bps": "Scenario"})
     d["Model"] = d["model"].map(MODEL_LABELS)
     d["width"] = np.where(d["model"] == highlight, 3.5, 1.8)
-    return alt.Chart(d).mark_line(point=True).encode(
+    # Lines without point markers: with point=True the Path legend falls back to filled black dots, which are
+    # identical for both paths and invisible on a dark background. A stroke legend in a mid-grey shows the
+    # dashed (baseline) and solid (scenario) line styles on both light and dark themes.
+    return alt.Chart(d).mark_line().encode(
         x=quarter_axis("target_quarter", "Target quarter", quarter_domain(d["target_quarter"])),
         y=alt.Y("bps:Q", title="Forecast CLR, annualised bps"),
         color=alt.Color("Model:N", scale=color_scale(models), title="Model"),
-        strokeDash=alt.StrokeDash("path:N", scale=alt.Scale(domain=["Baseline", "Scenario"], range=[[4, 3], [1, 0]]),
-                                  title="Path"),
+        strokeDash=alt.StrokeDash("path:N", scale=alt.Scale(domain=["Baseline", "Scenario"], range=[[6, 4], [1, 0]]),
+                                  title="Path",
+                                  legend=alt.Legend(symbolType="stroke", symbolStrokeColor=MODEL_COLORS["actual"],
+                                                    symbolStrokeWidth=3, symbolSize=600)),
         strokeWidth=alt.StrokeWidth("width:Q", legend=None),
         tooltip=["Model", "path", "target_quarter", alt.Tooltip("bps:Q", format=".1f", title="CLR (bps)")]
     ).properties(height=360)

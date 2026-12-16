@@ -22,7 +22,7 @@ cd credit-loss-forecasting-dashboard
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest tests                 # all 42 tests should pass
+python -m pytest tests                 # all 44 tests should pass
 python -m streamlit run app/app.py     # then open http://localhost:8501
 ```
 
@@ -34,7 +34,7 @@ cd credit-loss-forecasting-dashboard
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-python -m pytest tests                 # all 42 tests should pass
+python -m pytest tests                 # all 44 tests should pass
 python -m streamlit run app/app.py     # then open http://localhost:8501
 ```
 
@@ -106,7 +106,7 @@ src/robustness.py         pre-declared robustness checks
 src/scenario.py, src/scenario_demo.py  scenario engine, range flags, Mahalanobis score, upload validator
 src/capital_bridge.py     deterministic capital impact bridge (illustrative)
 app/                      Streamlit dashboard (app.py, core.py, views/)
-tests/                    42 automated tests (leakage, bridge, scenarios, dashboard)
+tests/                    44 automated tests (leakage, bridge, scenarios, dashboard)
 data/processed/           analytical dataset, reports, charts, predictions
 models/                   saved benchmark, ML and SHAP artefacts
 ```

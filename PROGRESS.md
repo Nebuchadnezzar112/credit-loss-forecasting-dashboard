@@ -16,7 +16,7 @@ Last updated: 2026-12-16. Proposal: `docs/CreditLoss_Project_Proposal_Revised_MA
 | 8. Robustness | `python src/robustness.py` | ~1 min | `robustness_report.md` |
 | 9. Scenario + bridge demo | `python src/scenario_demo.py` | ~20 s | `scenario_report.md`, `bridge_check.csv`, `scenario_demo.png`, `scenario_template.csv` |
 | Dashboard | `streamlit run app/app.py` | ~10 s to open | http://localhost:8501 (see README.md) |
-| Tests | `python -m pytest tests` | ~1 min | 42 tests: validation/leakage, capital bridge, scenario engine, dashboard smoke tests, chart quarter order |
+| Tests | `python -m pytest tests` | ~1 min | 44 tests: validation/leakage, capital bridge, scenario engine, dashboard smoke tests, chart quarter order, cross-tab consistency |
 
 Environment: the project `.venv` is empty; scripts were run with the system Python 3.15, which has the packages
 in `requirements.txt` (`xlrd` added for the EIA file). `data/raw/eba/` (1.8 GB) is not in git: re-create it with
@@ -165,6 +165,16 @@ model as a stress tool (RQ4).
     to PNG (2018Q4 to 2025Q3 in order). Three tests added. No data, model or forecast changes.
   - `bf2c8ee`: README test count corrected (39 to 42); Windows fallback added for PowerShell blocking
     `Activate.ps1`.
+  - **Scenario Builder first quarter fixed:** its baseline 2025Q3 forecast differed from the Credit Loss Forecast
+    tab (Deutsche Bank: Elastic Net 42.1 vs 43.4, Elastic Net linear 93.2 vs 94.5). Cause: the scenario engine set
+    `loan_growth_qoq` to 0 at every step, including the first, which is made at the start quarter where loan growth
+    is observed data (as in training). Now observed at step 1 (missing stays missing, so the model's imputation
+    applies) and 0 from step 2 (static balance sheet). Both tabs now give identical 2025Q3 inputs and forecasts
+    for all 119 banks and all shared models; two tests added (44 in total). Capital results of the scenario demo are
+    unchanged; its first-quarter CLR paths moved slightly (outputs regenerated). Also: Path legend of the CLR path
+    chart visible on dark backgrounds; "All models" table shows "n/a" with a note on why. Thesis figures or slides
+    showing the Scenario Builder chart, the "All models" table or Scenario Builder first-quarter values need
+    refreshing.
 - **Examiner view checked:** a fresh clone at `C:\Users\user\exam-test` was set up exactly as the README says
   (venv, `pip install -r requirements.txt`, 42 tests pass, `python -m streamlit run app/app.py`) and is on the same
   commit as GitHub `main`. Its dashboard serves at http://localhost:8501 (localhost only).

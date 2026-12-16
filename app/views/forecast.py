@@ -6,6 +6,11 @@ import streamlit as st
 import core as C
 
 MIN_HISTORY = 4
+NO_INTERVAL_REASON = {
+    "enet_linear": "it is a scenario-comparison variant (the Elastic Net without input clipping) with no out-of-sample "
+                   "forecast history, and the 80%/90% intervals are calibrated on each model's own out-of-sample "
+                   "errors (split conformal)",
+}
 
 
 def render(ctx):
@@ -61,7 +66,18 @@ def render(ctx):
     t = t.sort_values("order")
     show = t[["Model", "forecast_bps", "lo80", "hi80", "lo90", "hi90"]].rename(columns={
         "forecast_bps": "Forecast (bps)", "lo80": "80% low", "hi80": "80% high", "lo90": "90% low", "hi90": "90% high"})
-    st.dataframe(show.style.format("{:.1f}", subset=show.columns[1:], na_rep="-"), hide_index=True,
-                 width="stretch")
+    # format as text so missing values read "n/a" (st.dataframe shows raw NaN as "None", ignoring Styler na_rep)
+    num_cols = list(show.columns[1:])
+    show[num_cols] = show[num_cols].apply(lambda col: col.map(lambda v: "n/a" if pd.isna(v) else f"{v:.1f}"))
+    st.dataframe(show, hide_index=True, width="stretch")
+    notes = []
+    for _, r in t.iterrows():
+        if pd.isna(r["forecast_bps"]):
+            notes.append(f"**{r['Model']}**: n/a because this model needs inputs that are missing for this bank "
+                         "(its recent CLR history), so it makes no forecast and has no interval.")
+        elif pd.isna(r["lo80"]):
+            notes.append(f"**{r['Model']}**: no interval because {NO_INTERVAL_REASON.get(r['model'], 'it has no out-of-sample forecast history to calibrate one')}.")
+    if notes:
+        st.caption("n/a: " + " ".join(notes))
     st.caption("Test-period RMSE (2022-2024, annualised bps): Random Forest 40.0, XGBoost 41.1, trailing mean 44.5, "
                "Elastic Net 44.4, pooled ARDL 45.8, CLR(t) 55.9, panel ARDL 61.5 (model_report.md).")
