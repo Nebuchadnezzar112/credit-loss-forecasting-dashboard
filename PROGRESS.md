@@ -1,6 +1,6 @@
 # Progress: Credit Loss Rate capstone
 
-Last updated: 2026-11-24 (end of day). Proposal: `docs/CreditLoss_Project_Proposal_Revised_MAY26-MAIDS-0873U.pdf`.
+Last updated: 2026-12-16. Proposal: `docs/CreditLoss_Project_Proposal_Revised_MAY26-MAIDS-0873U.pdf`.
 
 ## Pipeline (run in this order from the project folder)
 
@@ -16,7 +16,7 @@ Last updated: 2026-11-24 (end of day). Proposal: `docs/CreditLoss_Project_Propos
 | 8. Robustness | `python src/robustness.py` | ~1 min | `robustness_report.md` |
 | 9. Scenario + bridge demo | `python src/scenario_demo.py` | ~20 s | `scenario_report.md`, `bridge_check.csv`, `scenario_demo.png`, `scenario_template.csv` |
 | Dashboard | `streamlit run app/app.py` | ~10 s to open | http://localhost:8501 (see README.md) |
-| Tests | `python -m pytest tests` | ~1 min | 39 tests: validation/leakage, capital bridge, scenario engine, dashboard smoke tests |
+| Tests | `python -m pytest tests` | ~1 min | 42 tests: validation/leakage, capital bridge, scenario engine, dashboard smoke tests, chart quarter order |
 
 Environment: the project `.venv` is empty; scripts were run with the system Python 3.15, which has the packages
 in `requirements.txt` (`xlrd` added for the EIA file). `data/raw/eba/` (1.8 GB) is not in git: re-create it with
@@ -151,34 +151,38 @@ model as a stress tool (RQ4).
 - RQ1 answer will be modest: macro families carry about 20% (RF) to 39% (XGB) of attribution; some macro
   associations (short-rate change) run against economic priors because of the COVID-dominated training window.
 
-## Status at end of 2026-11-24
+## Status at 2026-12-16
 
-- All build steps 1-9 and the dashboard are done and committed; 39 tests pass (`python -m pytest tests`).
-- Dashboard: works (AppTest smoke tests for 4 banks, valid/broken uploads); the server is **stopped**. Restart with
-  `streamlit run app/app.py` and open http://localhost:8501 (serves on localhost only, `.streamlit/config.toml`).
-  It was not visually checked in a browser in this session; do that before taking thesis screenshots. The
-  machine ran low on memory while it was running, so close other heavy programs first.
-- Known open items: reconciliation criterion (0.71 vs 0.8) to agree with the supervisor; intervals over-cover;
-  Random Forest scenario response dominated by VIX; Elastic Net has implausible GDP/unemployment signs.
+- **Submitted and published.** The repository is on GitHub
+  (`github.com/Nebuchadnezzar112/credit-loss-forecasting-dashboard`, branch `main`). The submission commit
+  `2d6e206` (2026-12-15) is tagged `v1.0-submission`. Packaging is done: pinned `requirements.txt`, examiner
+  quick start in `README.md`, `docs/` (personal details) and the raw EBA files excluded from the repository.
+- **Fixes after submission (2026-12-16), all on `main`:**
+  - `8a87fb0`, `7d8d68b`: the dashboard forecast chart showed quarters out of order (2020Q2-2025Q2, then
+    2018Q4-2020Q1, then 2025Q3), because Altair ordered the ordinal axis by first appearance across layers.
+    Every quarter-axis layer (forecast, scenario and upload charts) now uses one chronological list of quarters
+    built from the data, as `alt.Scale(domain=...)` and no `sort=`. Checked by rendering the Deutsche Bank chart
+    to PNG (2018Q4 to 2025Q3 in order). Three tests added. No data, model or forecast changes.
+  - `bf2c8ee`: README test count corrected (39 to 42); Windows fallback added for PowerShell blocking
+    `Activate.ps1`.
+- **Examiner view checked:** a fresh clone at `C:\Users\user\exam-test` was set up exactly as the README says
+  (venv, `pip install -r requirements.txt`, 42 tests pass, `python -m streamlit run app/app.py`) and is on the same
+  commit as GitHub `main`. Its dashboard serves at http://localhost:8501 (localhost only).
+- **Not done:** the first-release macro check (Section 3.6). Macro data are latest vintage; this is stated as a
+  limitation in `macro_report.md`.
+- **Known open items (unchanged):** reconciliation criterion (0.71 vs 0.8); intervals over-cover; Random Forest
+  scenario response dominated by VIX; Elastic Net has implausible GDP/unemployment signs.
 
 ## Next steps
 
-1. **First-release macro check (Section 3.6, robustness item iv).** Compare test RMSE of Random Forest and Elastic
-   Net using first-release (real-time) GDP and unemployment instead of the latest vintage, for countries where both
-   exist. Source vintages from the OECD Original Release Data and Revisions Database (MEI vintages) and/or the ECB
-   Real-Time Database; add a pull step to `pull_data.py`, build vintage-consistent lag features (value as known at
-   each forecast origin), re-score the saved models (no retraining needed for a pure input-vintage check, or retrain
-   once as a sensitivity), and add a section to `robustness_report.md`. If vintages cannot be downloaded in time,
-   document it as a limitation and future work.
-2. **Packaging.**
-   - Pin versions in `requirements.txt` (`pip freeze` of the working environment, Python 3.15) and recreate the
-     empty `.venv` from it to confirm a clean install works; add `pypdf`/`pyarrow`/`altair` if needed.
-   - Fresh-clone test: clone the repo to a new folder, install, run `python -m pytest tests` and
-     `streamlit run app/app.py` (the 1.8 GB `data/raw/eba/` is not needed to run the dashboard).
-   - Tidy the repo: README sections for reproduction and data sources/licences; remove task files from `docs/`
-     or move them to `docs/tasks/`; consider a release tag (e.g. `v1.0-submission`) and a zip of the repository
-     without `data/raw/eba/` for submission.
-3. **Final report** (thesis chapters 4-5 and appendices). Draw on `feasibility_report.md`, `macro_report.md`,
+1. **Decide on the release tag.** `v1.0-submission` points to `2d6e206`, before the chart and README fixes. Either
+   keep it as the exact submitted state and add a new tag (e.g. `v1.0.1`) on the current `main`, or tell the
+   examiners to use `main`. Moving an already-published tag is not recommended.
+2. **First-release macro check (Section 3.6, robustness item iv)**, if time allows after submission: compare
+   Random Forest and Elastic Net test RMSE with first-release GDP and unemployment (OECD Original Release Data and
+   Revisions Database and/or the ECB Real-Time Database) for countries where both exist; add a section to
+   `robustness_report.md`. Otherwise keep it as a stated limitation and future work.
+3. **Final report** (thesis chapters 4-5 and appendices; kept outside this repository). Draw on `feasibility_report.md`, `macro_report.md`,
    `benchmark_report.md`, `model_report.md`, `shap_report.md`, `robustness_report.md`, `scenario_report.md` and
    their charts. Structure by research question: RQ1 (macro vs bank-level attribution, ~20-39% macro), RQ2 (trees
    beat linear models clearly, beat persistence modestly and not significantly), RQ3 (regime shift, stability of
