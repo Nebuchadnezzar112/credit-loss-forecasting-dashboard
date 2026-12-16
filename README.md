@@ -22,7 +22,7 @@ cd credit-loss-forecasting-dashboard
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest tests                 # 39 tests should pass
+python -m pytest tests                 # all 42 tests should pass
 python -m streamlit run app/app.py     # then open http://localhost:8501
 ```
 
@@ -34,8 +34,24 @@ cd credit-loss-forecasting-dashboard
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-python -m pytest tests
-python -m streamlit run app/app.py
+python -m pytest tests                 # all 42 tests should pass
+python -m streamlit run app/app.py     # then open http://localhost:8501
+```
+
+If PowerShell refuses to run `Activate.ps1` ("running scripts is disabled on this system"), allow scripts for the
+current window only and activate again (this changes nothing outside the open window):
+
+```
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.venv\Scripts\Activate.ps1
+```
+
+Or skip activation and call the virtual environment's Python directly:
+
+```
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m pytest tests
+.venv\Scripts\python.exe -m streamlit run app/app.py
 ```
 
 Without Git, use **Code > Download ZIP** on the GitHub page, unzip it and run the same commands from inside the
@@ -90,7 +106,7 @@ src/robustness.py         pre-declared robustness checks
 src/scenario.py, src/scenario_demo.py  scenario engine, range flags, Mahalanobis score, upload validator
 src/capital_bridge.py     deterministic capital impact bridge (illustrative)
 app/                      Streamlit dashboard (app.py, core.py, views/)
-tests/                    39 automated tests (leakage, bridge, scenarios, dashboard)
+tests/                    42 automated tests (leakage, bridge, scenarios, dashboard)
 data/processed/           analytical dataset, reports, charts, predictions
 models/                   saved benchmark, ML and SHAP artefacts
 ```
