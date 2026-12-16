@@ -70,7 +70,7 @@ def render(ctx):
     c1, c2 = st.columns([1, 1.4])
     c1.dataframe(side.style.format("{:.1f}"), width="stretch")
     chart = alt.Chart(sel).mark_line(point=True, strokeWidth=2.5).encode(
-        x=alt.X("target_quarter:O", title="Target quarter", sort=None, axis=alt.Axis(labelAngle=-45)),
+        x=C.quarter_axis("target_quarter", "Target quarter", C.quarter_domain(sel["target_quarter"])),
         y=alt.Y("bps:Q", title="Forecast CLR, annualised bps"),
         strokeDash=alt.StrokeDash("scenario:N", title="Scenario",
                                   scale=alt.Scale(domain=["baseline", "adverse", "severe adverse"],

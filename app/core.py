@@ -222,12 +222,35 @@ def color_scale(models):
     return alt.Scale(domain=[MODEL_LABELS[m] for m in models], range=[MODEL_COLORS[m] for m in models])
 
 
+def quarter_domain(*quarters):
+    """Chronological list of quarter labels ('2020Q3') covering every quarter in the given collections, from the
+    earliest to the latest, including any quarters in between that have no data (so time is evenly spaced).
+
+    Used as the explicit x-axis order of every layer of a chart: with sort=None, Altair/Vega-Lite orders an
+    ordinal axis by first appearance across layers, which scrambles quarters when layers start at different
+    dates."""
+    found = {str(q) for qs in quarters if qs is not None for q in (qs if not isinstance(qs, str) else [qs])
+             if pd.notna(q)}
+    if not found:
+        return []
+    nums = [S.qnum(q) for q in found]
+    return [S.qstr(n) for n in range(min(nums), max(nums) + 1)]
+
+
+def quarter_axis(field, title, domain):
+    """Ordinal quarter x encoding with a fixed chronological order shared by all layers."""
+    return alt.X(f"{field}:O", title=title, sort=domain, scale=alt.Scale(domain=domain),
+                 axis=alt.Axis(labelAngle=-45))
+
+
 def history_chart(hist, preds, nq, model, nq_quarter):
     """Actual CLR, the selected model's historical forecasts with 80/90% bands, and the next-quarter forecast."""
     layers = []
     a = hist[hist["clr_flag"] == "ok"].assign(series=MODEL_LABELS["actual"])
     models = ["actual", model]
-    x = alt.X("period:O", title="Quarter", sort=None, axis=alt.Axis(labelAngle=-45))
+    has_nq = nq is not None and pd.notna(nq["forecast_bps"])
+    domain = quarter_domain(a["period"], None if preds is None else preds["period"], nq_quarter if has_nq else None)
+    x = quarter_axis("period", "Quarter", domain)
     if preds is not None and len(preds):
         band90 = alt.Chart(preds).mark_area(opacity=0.12, color=MODEL_COLORS[model]).encode(
             x=x, y=alt.Y("lo90:Q", title="CLR, annualised bps"), y2="hi90:Q")
@@ -242,7 +265,7 @@ def history_chart(hist, preds, nq, model, nq_quarter):
         color=alt.Color("series:N", scale=color_scale(models), title=None),
         tooltip=[alt.Tooltip("period:O", title="Quarter"), alt.Tooltip("clr_bps_ann:Q", title="Actual (bps)", format=".1f")])
     layers.append(act)
-    if nq is not None and pd.notna(nq["forecast_bps"]):
+    if has_nq:
         n = pd.DataFrame([{"period": nq_quarter, **nq}])
         layers.append(alt.Chart(n).mark_rule(strokeWidth=2, color=MODEL_COLORS[model]).encode(x=x, y="lo90:Q", y2="hi90:Q"))
         layers.append(alt.Chart(n).mark_point(size=140, filled=True, shape="diamond", color=MODEL_COLORS[model]).encode(
@@ -260,7 +283,7 @@ def scenario_chart(paths, highlight, models):
     d["Model"] = d["model"].map(MODEL_LABELS)
     d["width"] = np.where(d["model"] == highlight, 3.5, 1.8)
     return alt.Chart(d).mark_line(point=True).encode(
-        x=alt.X("target_quarter:O", title="Target quarter", sort=None, axis=alt.Axis(labelAngle=-45)),
+        x=quarter_axis("target_quarter", "Target quarter", quarter_domain(d["target_quarter"])),
         y=alt.Y("bps:Q", title="Forecast CLR, annualised bps"),
         color=alt.Color("Model:N", scale=color_scale(models), title="Model"),
         strokeDash=alt.StrokeDash("path:N", scale=alt.Scale(domain=["Baseline", "Scenario"], range=[[4, 3], [1, 0]]),
