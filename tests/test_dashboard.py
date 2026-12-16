@@ -87,6 +87,8 @@ def test_upload_parser_accepts_template_and_rejects_broken_file():
 def _x_domains(spec):
     """x-axis scale domains of every layer of a (possibly layered) Vega-Lite spec."""
     layers = spec.get("layer", [spec])
+    for layer in layers:
+        assert "sort" not in layer["encoding"]["x"], "quarter order must come from the scale domain only"
     return [layer["encoding"]["x"]["scale"]["domain"] for layer in layers]
 
 

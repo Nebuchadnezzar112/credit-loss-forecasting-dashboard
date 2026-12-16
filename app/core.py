@@ -238,9 +238,9 @@ def quarter_domain(*quarters):
 
 
 def quarter_axis(field, title, domain):
-    """Ordinal quarter x encoding with a fixed chronological order shared by all layers."""
-    return alt.X(f"{field}:O", title=title, sort=domain, scale=alt.Scale(domain=domain),
-                 axis=alt.Axis(labelAngle=-45))
+    """Ordinal quarter x encoding whose order comes only from the explicit chronological scale domain (no sort=),
+    shared by all layers."""
+    return alt.X(f"{field}:O", title=title, scale=alt.Scale(domain=domain), axis=alt.Axis(labelAngle=-45))
 
 
 def history_chart(hist, preds, nq, model, nq_quarter):
