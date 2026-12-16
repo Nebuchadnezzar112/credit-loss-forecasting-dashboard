@@ -30,7 +30,7 @@ def sidebar():
                                  help=f"{len(labels)} banks reporting at the latest quarter ({latest}).")
     model = st.sidebar.selectbox("Model", C.SELECTABLE, index=0, key="model", format_func=lambda m: C.MODEL_LABELS[m],
                                  help="Random Forest is the main model; the others are shown for comparison.")
-    horizon = st.sidebar.slider("Horizon (quarters)", 1, 12, 8, key="horizon")
+    horizon = st.sidebar.slider("Scenario horizon (quarters)", 1, 12, 8, key="horizon")
     lei = banks.loc[banks["label"] == label, "lei"].iloc[0]
     st.sidebar.divider()
     st.sidebar.caption(f"Bank data: EBA Transparency Exercise, latest reference date {latest}. Models fitted on "
@@ -47,7 +47,7 @@ def main():
         st.stop()
     st.warning(C.BANNER, icon="⚠️")
     st.title("Credit Loss Rate: forecasts, scenarios and capital impact")
-    st.markdown(f"**{ctx['label']}** · model: **{C.MODEL_LABELS[ctx['model']]}** · horizon: **{ctx['horizon']} "
+    st.markdown(f"**{ctx['label']}** · model: **{C.MODEL_LABELS[ctx['model']]}** · scenario horizon: **{ctx['horizon']} "
                 f"quarter(s)**")
     try:
         outside, _, _ = C.baseline_checks(ctx["lei"])
